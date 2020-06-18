@@ -6,7 +6,7 @@
 
 ## AnnotatedCorpus
 
-İşaretlenmiş corpusu yüklemek için
+To load the annotated corpus:
 
 	AnnotatedCorpus(string folder, string pattern)
 	a = AnnotatedCorpus("/Turkish-Phrase", ".train")
@@ -14,7 +14,7 @@
 	AnnotatedCorpus(string folder)
 	a = AnnotatedCorpus("/Turkish-Phrase")
 
-Bir AnnotatedCorpus'daki tüm cümlelere erişmek için
+To access all the sentences in a AnnotatedCorpus:
 
 	for (int i = 0; i < a.SentenceCount(); i++){
 		AnnotatedSentence annotatedSentence = (AnnotatedSentence) a.GetSentence(i);
@@ -23,7 +23,7 @@ Bir AnnotatedCorpus'daki tüm cümlelere erişmek için
 
 ## AnnotatedSentence
 
-Bir AnnotatedSentence'daki tüm kelimelere ulaşmak için de
+To access all the words in a AnnotatedSentence:
 
 	for (int j = 0; j < annotatedSentence.WordCount(); j++){
 		AnnotatedWord annotatedWord = (AnnotatedWord) annotatedSentence.GetWord(j);
@@ -32,81 +32,81 @@ Bir AnnotatedSentence'daki tüm kelimelere ulaşmak için de
 
 ## AnnotatedWord
 
-İşaretlenmiş bir kelime AnnotatedWord sınıfında tutulur. İşaretlenmiş kelimenin morfolojik
-analizi
+An annotated word is kept in AnnotatedWord class. To access the morphological analysis of 
+the annotated word:
 
 	MorphologicalParse GetParse()
 
-İşaretlenmiş kelimenin anlamı
+Meaning of the annotated word:
 
 	String GetSemantic()
 
-İşaretlenmiş kelimenin NER anotasyonu
+NER annotation of the annotated word:
 
 	NamedEntityType GetNamedEntityType()
 
-İşaretlenmiş kelimenin özne, dolaylı tümleç, vs. shallow parse tagı
+Shallow parse tag of the annotated word (e.g., subject, indirect object):
 
 	String GetShallowParse()
 
-İşaretlenmiş kelimenin dependency anotasyonu
+Dependency annotation of the annotated word:
 
 	UniversalDependencyRelation GetUniversalDependency()
 	
 ## Automatic Annotation
 
-Bir cümlenin Predicatelarını otomatik olarak belirlemek için
+To detect predicates of a sentence automatically:
 
 	TurkishSentenceAutoPredicate(FramesetList framesetList)
 
-sınıfı kullanılır. Örneğin,
+this class is used. For example, with
 
 	a = TurkishSentenceAutoPredicate(new FramesetList());
 	a.AutoPredicate(sentence);
 
-ile sentence cümlesinin predicateları otomatik olarak işaretlenir.
+the predicates of the sentence "sentence" are annotated automatically.
 
-Bir cümlenin argümanlarını otomatik olarak belirlemek için
+To detect arguments of a sentence automatically
 
 	TurkishSentenceAutoArgument()
 
-sınıfı kullanılır. Örneğin,
+this class is used. For example, with
 
 	a = TurkishSentenceAutoArgument();
 	a.AutoArgument(sentence);
 
-ile sentence cümlesinin argümanları otomatik olarak işaretlenir.
+arguments of the sentence "sentence" are annotated automatically.
 
-Bir cümlede otomatik olarak morfolojik belirsizlik gidermek için
+To disambiguate the morphological ambiguity in a sentence automatically
 
 	TurkishSentenceAutoDisambiguator(RootWordStatistics rootWordStatistics)
 	TurkishSentenceAutoDisambiguator(FsmMorphologicalAnalyzer fsm, RootWordStatistics rootWordStatistics)
 								  
-sınıfı kullanılır. Örneğin,
+this class is used. For example, with 
 
 	a = TurkishSentenceAutoDisambiguator(new RootWordStatistics());
 	a.AutoDisambiguate(sentence);
 
-ile sentence cümlesinin morfolojik belirsizlik gidermesi otomatik olarak yapılır.
+morphological disambugiation of the sentence "sentence" is done automatically.
 
-Bir cümlede adlandırılmış varlık tanıma yapmak için
+To make a named entity recognition in a sentence
 
 	TurkishSentenceAutoNER()
 
-sınıfı kullanılır. Örneğin,
+this class is used. For example, with
 
 	a = TurkishSentenceAutoNER();
 	a.AutoNER(sentence);
 
-ile sentence cümlesinde varlık tanıma otomatik olarak yapılır.
+named entity recognition in the sentence "sentence" is done automatically.
 
-Bir cümlede anlamsal işaretleme için
+To make a semantic annotation in a sentence
 
 	TurkishSentenceAutoSemantic()
 
-sınıfı kullanılır. Örneğin,
+this class is used. For example, with
 
 	a = TurkishSentenceAutoSemantic();
 	a.AutoSemantic(sentence);
 
-ile sentence cümlesinde anlamsal işaretleme otomatik olarak yapılır.
+semantic annotation of the sentence "sentence" is done automatically.
